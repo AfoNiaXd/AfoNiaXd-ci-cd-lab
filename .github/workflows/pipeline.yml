@@ -29,9 +29,11 @@ jobs:
       - name: Smoke test container
         shell: bash
         run: |
-          dcurl -fsS --retry 5 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/ -o /tmp/ci-cd-lab.html
+          docker run --rm -d -p 127.0.0.1:8080:80 ci-cd-lab
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/ -o /tmp/ci-cd-lab.html
           grep -F 'CI/CD Lab' /tmp/ci-cd-lab.html
           echo OK
+          
   release:
     needs: ci
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
