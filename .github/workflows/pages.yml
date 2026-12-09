@@ -38,6 +38,9 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+          
+      - name: Wait for Pages artifact
+        run: sleep 10
 
       - name: Deploy to Pages
         id: deployment
